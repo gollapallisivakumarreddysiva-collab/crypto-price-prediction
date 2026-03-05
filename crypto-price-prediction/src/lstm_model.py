@@ -67,7 +67,7 @@ def train_lstm(X_train, y_train, X_test, y_test, epochs=50, batch_size=32, windo
         y_pred: Predictions on test set
         y_test_final: Target values for test set
     """
-    # Normalize data
+   
     scaler_X = MinMaxScaler()
     scaler_y = MinMaxScaler()
     
@@ -77,31 +77,31 @@ def train_lstm(X_train, y_train, X_test, y_test, epochs=50, batch_size=32, windo
     y_train_scaled = scaler_y.fit_transform(y_train.reshape(-1, 1)).flatten()
     y_test_scaled = scaler_y.transform(y_test.reshape(-1, 1)).flatten()
     
-    # Create sequences
+ 
     X_seq_train, y_seq_train = create_sequences(X_train_scaled, y_train_scaled, window)
     X_seq_test, y_seq_test = create_sequences(X_test_scaled, y_test_scaled, window)
     
-    # Convert to tensors
+  
     X_train_tensor = torch.FloatTensor(X_seq_train)
     y_train_tensor = torch.FloatTensor(y_seq_train).reshape(-1, 1)
     X_test_tensor = torch.FloatTensor(X_seq_test)
     y_test_tensor = torch.FloatTensor(y_seq_test).reshape(-1, 1)
     
-    # Create data loaders
+  
     train_dataset = TensorDataset(X_train_tensor, y_train_tensor)
     train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True)
     
-    # Initialize model
+  
     device = torch.device('cpu')
     input_size = X_seq_train.shape[2]
     model = LSTMModel(input_size=input_size, hidden_size=64, num_layers=2, dropout=0.3)
     model = model.to(device)
     
-    # Training setup
+   
     optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
     loss_fn = nn.MSELoss()
     
-    # Train
+   
     print("  Training LSTM (50 epochs)...", end='', flush=True)
     for epoch in range(epochs):
         total_loss = 0
@@ -121,13 +121,13 @@ def train_lstm(X_train, y_train, X_test, y_test, epochs=50, batch_size=32, windo
     
     print(" Done!")
     
-    # Predict on test set in scaled space
+    
     model.eval()
     with torch.no_grad():
         y_pred_scaled_tensor = model(X_test_tensor)
         y_pred_scaled = y_pred_scaled_tensor.numpy().flatten()
     
-    # Inverse transform predictions
+    
     y_pred = scaler_y.inverse_transform(y_pred_scaled.reshape(-1, 1)).flatten()
     y_test_final = scaler_y.inverse_transform(y_seq_test.reshape(-1, 1)).flatten()
     
