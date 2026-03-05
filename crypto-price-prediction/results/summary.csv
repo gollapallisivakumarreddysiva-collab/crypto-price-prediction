@@ -1,0 +1,8 @@
+Metric,Value
+Dataset Size,2981
+Training Samples,2384
+Test Samples,597
+Number of Features,13
+Best Model,Linear Regression
+Best R² Score,0.9998
+Best MAE,270.52
