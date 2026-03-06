@@ -4,7 +4,7 @@ from sklearn.linear_model import LinearRegression
 from sklearn.ensemble import RandomForestRegressor
 try:
     from xgboost import XGBRegressor
-except ImportError:  # xgboost might not be in requirements yet
+except ImportError:  
     XGBRegressor = None
 
 import joblib
